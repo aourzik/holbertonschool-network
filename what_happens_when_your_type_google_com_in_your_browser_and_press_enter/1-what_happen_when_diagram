@@ -1,0 +1,124 @@
+# 1. Diagram: What Happens When You Type https://www.google.com in Your Browser
+
+## Request Flow Diagram
+
+```text
++----------------+
+| User Browser   |
++----------------+
+        |
+        | 1. DNS Request
+        v
++----------------+
+| DNS Resolver   |
++----------------+
+        |
+        | Returns IP Address
+        v
++----------------+
+| User Browser   |
++----------------+
+        |
+        | 2. HTTPS Request (Port 443)
+        | Encrypted Traffic
+        v
++----------------+
+| Firewall       |
++----------------+
+        |
+        | Filters Traffic
+        v
++----------------+
+| Load Balancer  |
++----------------+
+        |
+        | Distributes Requests
+        v
++----------------+
+| Web Server     |
+| (Nginx)        |
++----------------+
+        |
+        | Dynamic Request
+        v
++----------------+
+| Application    |
+| Server         |
++----------------+
+        |
+        | Database Query
+        v
++----------------+
+| Database       |
+| (MySQL)        |
++----------------+
+        |
+        | Returns Data
+        v
++----------------+
+| Application    |
+| Server         |
++----------------+
+        |
+        | Generates HTML
+        v
++----------------+
+| Web Server     |
++----------------+
+        |
+        | HTTPS Response
+        v
++----------------+
+| User Browser   |
++----------------+
+```
+
+## Diagram Explanation
+
+### DNS Resolution
+
+When the user types `https://www.google.com` into the browser, the browser first performs a DNS lookup to find the IP address associated with the domain name.
+
+### HTTPS Request
+
+Once the IP address is known, the browser sends an HTTPS request to the server on port 443.
+
+The traffic is encrypted using SSL/TLS.
+
+### Firewall
+
+The firewall inspects the incoming traffic and allows only authorized connections.
+
+### Load Balancer
+
+The load balancer receives incoming requests and distributes them across available web servers.
+
+This improves performance and availability.
+
+### Web Server
+
+The web server receives the request.
+
+Static content can be served directly by the web server.
+
+Dynamic requests are forwarded to the application server.
+
+### Application Server
+
+The application server executes the business logic and processes the user's request.
+
+If data is needed, it communicates with the database.
+
+### Database
+
+The database stores application data.
+
+The application server sends queries to the database and receives the requested information.
+
+### Response Generation
+
+The application server generates the page content and returns it to the web server.
+
+The web server sends the HTTPS response back to the user's browser.
+
+The browser then renders the page for the user.

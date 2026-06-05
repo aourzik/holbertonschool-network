@@ -1,0 +1,176 @@
+# What Happens When You Type https://www.google.com in Your Browser and Press Enter?
+
+When a user types `https://www.google.com` into a web browser and presses Enter, many processes occur behind the scenes before the Google homepage appears. This article explains the journey of a web request through the different layers of the web stack.
+
+## 1. DNS Request
+
+The first thing the browser needs is the IP address associated with `www.google.com`.
+
+Humans use domain names because they are easy to remember, but computers communicate using IP addresses.
+
+The browser checks:
+
+1. Its DNS cache.
+2. The operating system's DNS cache.
+3. The configured DNS resolver.
+
+If the IP address is not already known, a DNS query is sent to a DNS server.
+
+The DNS server responds with the IP address corresponding to `www.google.com`.
+
+Example:
+
+```text
+www.google.com -> 142.250.179.68
+```
+
+Now the browser knows where to send the request.
+
+## 2. TCP/IP Connection
+
+Once the IP address is known, the browser establishes a connection with Google's server using the TCP/IP protocol suite.
+
+TCP (Transmission Control Protocol) ensures reliable communication between the client and the server.
+
+Before data can be exchanged, a TCP Three-Way Handshake occurs:
+
+1. Client sends SYN
+2. Server responds with SYN-ACK
+3. Client sends ACK
+
+After the handshake, a reliable connection is established.
+
+## 3. Firewall Inspection
+
+Network traffic typically passes through one or more firewalls.
+
+A firewall is a security device or software that filters network traffic according to predefined rules.
+
+Firewalls may:
+
+* Allow HTTPS traffic on port 443
+* Block malicious traffic
+* Restrict unauthorized access
+
+If the traffic is allowed, the connection continues.
+
+## 4. HTTPS / SSL Handshake
+
+Since the URL begins with `https://`, the browser must establish a secure encrypted connection.
+
+The server sends its SSL/TLS certificate to the browser.
+
+The browser verifies:
+
+* The certificate is valid.
+* The certificate was issued by a trusted Certificate Authority (CA).
+* The certificate belongs to `www.google.com`.
+
+If validation succeeds, the browser and server perform a TLS handshake and generate encryption keys.
+
+From this point forward, communication is encrypted.
+
+HTTPS provides:
+
+* Confidentiality
+* Authentication
+* Data integrity
+
+## 5. Load Balancer
+
+Google receives billions of requests every day.
+
+Instead of sending all traffic to a single server, requests are first handled by a load balancer.
+
+A load balancer distributes incoming traffic across multiple backend servers.
+
+Benefits include:
+
+* High availability
+* Better performance
+* Fault tolerance
+* Scalability
+
+If one server becomes unavailable, the load balancer can redirect traffic to healthy servers.
+
+## 6. Web Server
+
+After passing through the load balancer, the request reaches a web server.
+
+Examples of web servers include:
+
+* Nginx
+* Apache
+* Microsoft IIS
+
+The web server is responsible for:
+
+* Receiving HTTP requests
+* Serving static content
+* Forwarding dynamic requests to application servers
+
+For a complex website such as Google, the web server often acts as a gateway to additional services.
+
+## 7. Application Server
+
+The application server contains the business logic of the website.
+
+Its responsibilities may include:
+
+* Processing user requests
+* Authenticating users
+* Executing application code
+* Generating dynamic content
+* Communicating with databases
+
+For example, if a user performs a search, the application server processes the query and determines which data must be retrieved.
+
+## 8. Database
+
+The application server often needs information stored in databases.
+
+Databases contain data such as:
+
+* User accounts
+* Search indexes
+* Preferences
+* Analytics data
+
+The application server sends queries to the database and receives the requested information.
+
+Example:
+
+```sql
+SELECT * FROM search_results
+WHERE keyword = 'software engineering';
+```
+
+The database returns the results to the application server.
+
+## 9. Building the Response
+
+Once all required information has been collected:
+
+1. The database returns data.
+2. The application server processes the data.
+3. The web server prepares the HTTP response.
+4. The response travels back through the load balancer.
+5. The encrypted response is sent through the internet to the user's browser.
+
+## 10. Browser Rendering
+
+The browser receives the response and begins rendering the page.
+
+It:
+
+* Parses HTML
+* Downloads CSS files
+* Executes JavaScript
+* Builds the DOM (Document Object Model)
+* Renders the visual content
+
+Finally, the Google homepage appears on the screen.
+
+## Conclusion
+
+Although typing a URL into a browser appears simple, many systems work together to make it possible. DNS translates the domain name into an IP address, TCP/IP establishes a reliable connection, firewalls protect the infrastructure, HTTPS secures communication, load balancers distribute traffic, web servers handle requests, application servers execute business logic, and databases provide the required data. All these components collaborate within milliseconds to deliver a fast and secure browsing experience.
